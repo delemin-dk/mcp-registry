@@ -7,9 +7,32 @@
   "websiteUrl": "https://delemin.com/developers/mcp",
   "icons": [
     {
-      "src": "https://delemin.com/favicon.svg",
+      "src": "https://delemin.com/brand/icon/delemin-sol.svg",
       "mimeType": "image/svg+xml",
-      "sizes": ["any"]
+      "sizes": [
+        "any"
+      ]
+    },
+    {
+      "src": "https://delemin.com/brand/icon/delemin-sol-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://delemin.com/brand/icon/delemin-sol-192.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
+    },
+    {
+      "src": "https://delemin.com/brand/icon/delemin-sol-64.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "64x64"
+      ]
     }
   ],
   "remotes": [
