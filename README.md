@@ -2,7 +2,7 @@
 
 This repository holds `server.json`, the entry for **deleminMCP** – delemin's hosted MCP server for official data on Danish
 companies – in the official MCP Registry (https://registry.modelcontextprotocol.io), under the name
-`io.github.delemin-dk/delemin`.
+`com.delemin/delemin`.
 
 | | |
 | --- | --- |
@@ -39,7 +39,7 @@ It does nothing until the repository variable `MCP_PUBLISH` is `true`. `ci.yml` 
 
 ## Dansk
 
-Dette repository rummer `server.json` – deleminMCP's post i det officielle MCP Registry som `io.github.delemin-dk/delemin`.
+Dette repository rummer `server.json` – deleminMCP's post i det officielle MCP Registry som `com.delemin/delemin`.
 deleminMCP giver AI-assistenter officielle data om danske selskaber; forbind med adressen `https://delemin.com/mcp` og log
 ind med delemin. Udgivelse sker fra GitHub Actions (OIDC), når variablen `MCP_PUBLISH` er `true`.
 

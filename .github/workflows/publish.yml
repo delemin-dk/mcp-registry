@@ -1,6 +1,7 @@
-# Publishes server.json to the official MCP Registry (registry.modelcontextprotocol.io) as io.github.delemin-dk/delemin.
-# GitHub OIDC proves the run belongs to the delemin-dk organisation, so no token and no personal login is needed – the
-# interactive `mcp-publisher login github` cannot publish to an organisation namespace (registry issue #1468).
+# Publishes server.json to the official MCP Registry (registry.modelcontextprotocol.io) as com.delemin/delemin.
+# The name sits in delemin.com's own namespace (Jeppe 6 December 2026 – »com.delemin/delemin er bedst«): the registry checks the
+# domain over HTTP – https://delemin.com/.well-known/mcp-registry-auth carries the public Ed25519 key, and the repository secret
+# MCP_REGISTRY_KEY holds the private key as hex (Jeppe makes the pair and enters the secret; Claude never sees it).
 # Runs by hand, or on a tag like v1.0.1 (raise "version" in server.json first – a published version cannot be changed).
 # Does nothing until the repository variable MCP_PUBLISH is "true".
 name: publish
@@ -13,7 +14,6 @@ jobs:
     if: vars.MCP_PUBLISH == 'true'
     runs-on: ubuntu-latest
     permissions:
-      id-token: write
       contents: read
     env:
       MCP_PUBLISHER_VERSION: v1.8.1
@@ -35,7 +35,9 @@ jobs:
             --certificate-oidc-issuer "https://token.actions.githubusercontent.com" "$archive"
           tar xzf "$archive" mcp-publisher
       - run: ./mcp-publisher validate
-      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher login http --domain delemin.com --private-key "$MCP_REGISTRY_KEY"
+        env:
+          MCP_REGISTRY_KEY: ${{ secrets.MCP_REGISTRY_KEY }}
       - run: ./mcp-publisher publish
       - name: Listed
-        run: curl -sf "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.delemin-dk/delemin" | jq '.servers[].server | {name, version}'
+        run: curl -sf "https://registry.modelcontextprotocol.io/v0.1/servers?search=com.delemin/delemin" | jq '.servers[].server | {name, version}'
