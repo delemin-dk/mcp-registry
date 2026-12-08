@@ -3,7 +3,7 @@
 # no secret, nothing for Jeppe to make (Jeppe 8 December 2026 15:58 – simpler than com.delemin/delemin, which needs an Ed25519
 # key pair; that name can be added later).
 # Runs by hand, or on a tag like v1.0.1 (raise "version" in server.json first – a published version cannot be changed).
-# Does nothing until the repository variable MCP_PUBLISH is "true".
+# Runs on every v-tag (the MCP_PUBLISH gate was lifted 8 December 2026).
 name: publish
 on:
   push:
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 jobs:
   publish:
-    if: vars.MCP_PUBLISH == 'true'
+    # gate lifted 8 December 2026 (Jeppe 15:52 »få dem i gang«) – publishing runs on a v-tag or by hand
     runs-on: ubuntu-latest
     permissions:
       contents: read
