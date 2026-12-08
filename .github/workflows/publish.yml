@@ -1,7 +1,7 @@
-# Publishes server.json to the official MCP Registry (registry.modelcontextprotocol.io) as com.delemin/delemin.
-# The name sits in delemin.com's own namespace (Jeppe 6 December 2026 – »com.delemin/delemin er bedst«): the registry checks the
-# domain over HTTP – https://delemin.com/.well-known/mcp-registry-auth carries the public Ed25519 key, and the repository secret
-# MCP_REGISTRY_KEY holds the private key as hex (Jeppe makes the pair and enters the secret; Claude never sees it).
+# Publishes server.json to the official MCP Registry (registry.modelcontextprotocol.io) as io.github.delemin-dk/delemin.
+# Login with GitHub OIDC (mcp-publisher login github-oidc): the run proves it belongs to the delemin-dk organisation – no key,
+# no secret, nothing for Jeppe to make (Jeppe 8 December 2026 15:58 – simpler than com.delemin/delemin, which needs an Ed25519
+# key pair; that name can be added later).
 # Runs by hand, or on a tag like v1.0.1 (raise "version" in server.json first – a published version cannot be changed).
 # Does nothing until the repository variable MCP_PUBLISH is "true".
 name: publish
@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
     env:
       MCP_PUBLISHER_VERSION: v1.8.1
     steps:
@@ -35,9 +36,7 @@ jobs:
             --certificate-oidc-issuer "https://token.actions.githubusercontent.com" "$archive"
           tar xzf "$archive" mcp-publisher
       - run: ./mcp-publisher validate
-      - run: ./mcp-publisher login http --domain delemin.com --private-key "$MCP_REGISTRY_KEY"
-        env:
-          MCP_REGISTRY_KEY: ${{ secrets.MCP_REGISTRY_KEY }}
+      - run: ./mcp-publisher login github-oidc
       - run: ./mcp-publisher publish
       - name: Listed
-        run: curl -sf "https://registry.modelcontextprotocol.io/v0.1/servers?search=com.delemin/delemin" | jq '.servers[].server | {name, version}'
+        run: curl -sf "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.delemin-dk/delemin" | jq '.servers[].server | {name, version}'

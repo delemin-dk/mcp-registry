@@ -15,7 +15,7 @@ Category: 💰 Finance (alphabetical – »deleminMCP« sorts under d, case-inse
   🔐 - Official data on Danish companies: CVR register, annual accounts, owners, capital, notices and properties.
 ```
 
-Replace NAMESPACE/NAME with the reverse-DNS id from the Glama connector URL (expected `com.delemin/delemin` once
+Replace NAMESPACE/NAME with the reverse-DNS id from the Glama connector URL (expected `io.github.delemin-dk/delemin` once
 the server is in the official MCP Registry). The description is 109 characters.
 
 ## PR title
@@ -33,5 +33,5 @@ Statstidende notices (bankruptcies, liquidations), properties, public contracts 
   (`/.well-known/oauth-protected-resource/mcp`); API keys also work as a bearer token
 - Public sign-up with a free plan: https://delemin.com
 - Maintained by delemin.tech_ ApS, the operator of the service
-- Official MCP Registry: `com.delemin/delemin`
+- Official MCP Registry: `io.github.delemin-dk/delemin`
 - Backlink to the Glama connector: <URL of the delemin.com page that links to it>

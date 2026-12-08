@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.delemin/delemin",
+  "name": "io.github.delemin-dk/delemin",
   "title": "deleminMCP",
   "description": "Official data on Danish companies: CVR, annual reports, owners, capital, notices and properties.",
   "version": "1.0.0",

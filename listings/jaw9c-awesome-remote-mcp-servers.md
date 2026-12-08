@@ -19,4 +19,4 @@ delemin's remote MCP server gives AI assistants official data on Danish companie
 company register (CVR), annual accounts, owners and management, capital, Statstidende notices, properties, public contracts
 and grants. Streamable HTTP at `https://delemin.com/mcp`, OAuth 2.1 with PKCE (dynamic client registration supported),
 maintained by delemin.tech_ ApS, the company that runs the service. Free plan with public sign-up. Listed in the official
-MCP Registry as `com.delemin/delemin`. Documentation: https://delemin.com/developers/mcp.
+MCP Registry as `io.github.delemin-dk/delemin`. Documentation: https://delemin.com/developers/mcp.
