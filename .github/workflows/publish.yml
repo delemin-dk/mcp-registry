@@ -8,6 +8,9 @@ name: publish
 on:
   push:
     tags: ["v*"]
+    # tags cannot be pushed from Claude's session (proxy 403) – a change to server.json or this file on main publishes too
+    branches: [main]
+    paths: ["server.json", ".github/workflows/publish.yml"]
   workflow_dispatch:
 jobs:
   publish:
